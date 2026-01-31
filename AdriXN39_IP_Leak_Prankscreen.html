@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>AdriXN.39 IP Leak</title>
+<style>
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background: black;
+    color: white;
+    font-family: monospace;
+    overflow: hidden;
+}
+
+#title {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 28px;
+    letter-spacing: 2px;
+}
+
+#loaderBox {
+    width: 60%;
+    height: 30px;
+    border: 2px solid red;
+    margin: 100px auto;
+}
+
+#loader {
+    height: 100%;
+    width: 0%;
+    background: red;
+}
+
+#percent {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 20px;
+}
+
+#flicker {
+    position: fixed;
+    inset: 0;
+    background: white;
+    animation: flicker 0.1s infinite;
+    display: none;
+    z-index: 10;
+}
+
+@keyframes flicker {
+    0% { background: white; }
+    50% { background: black; }
+    100% { background: white; }
+}
+
+#hackScreen {
+    display: none;
+    color: #00ff00;
+    padding: 20px;
+    font-size: 14px;
+    white-space: pre-wrap;
+}
+
+#centerImage {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: none;
+    z-index: 20;
+}
+
+#centerImage img {
+    width: 300px;
+}
+
+#alert {
+    text-align: center;
+    font-size: 24px;
+    margin-top: 20px;
+}
+</style>
+</head>
+<body>
+
+<div id="title">AdriXN.39 IP Leak</div>
+
+<div id="loaderBox">
+    <div id="loader"></div>
+</div>
+<div id="percent">0%</div>
+
+<div id="flicker"></div>
+
+<div id="centerImage">
+    <!-- HIER dein Docsbin-Bild einfügen -->
+    <img src="docsbin.png">
+</div>
+
+<div id="hackScreen"></div>
+
+<script>
+let percent = 0;
+let loader = document.getElementById("loader");
+let percentText = document.getElementById("percent");
+
+let loadInterval = setInterval(() => {
+    percent += 1;
+    loader.style.width = percent + "%";
+    percentText.textContent = percent + "%";
+
+    if (percent >= 99) {
+        clearInterval(loadInterval);
+        startFlicker();
+    }
+}, 100);
+
+function startFlicker() {
+    document.getElementById("flicker").style.display = "block";
+    setTimeout(showHack, 2000);
+}
+
+function showHack() {
+    document.getElementById("flicker").style.display = "none";
+    document.getElementById("loaderBox").style.display = "none";
+    document.getElementById("percent").style.display = "none";
+
+    document.getElementById("centerImage").style.display = "block";
+
+    setTimeout(() => {
+        document.getElementById("centerImage").style.display = "none";
+        startHackText();
+    }, 3000);
+}
+
+function startHackText() {
+    let hack = document.getElementById("hackScreen");
+    hack.style.display = "block";
+    hack.textContent = "SYSTEM BREACH DETECTED\nYour IP got leaked\n\n";
+
+    let chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%";
+    let lines = 0;
+
+    let hackInterval = setInterval(() => {
+        let line = "";
+        for (let i = 0; i < 60; i++) {
+            line += chars[Math.floor(Math.random() * chars.length)];
+        }
+        hack.textContent += line + "\n";
+        hack.scrollTop = hack.scrollHeight;
+        lines++;
+
+        if (lines > 300) {
+            clearInterval(hackInterval);
+        }
+    }, 50);
+}
+</script>
+
+</body>
+</html>
